@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { searchGames } from './api/rawg'
+import GameCard from './components/GameCard'
 import './App.css'
 
 function App() {
@@ -48,11 +49,11 @@ function App() {
 
             {loading && <p>loading...</p>}
 
-            <ul>
+            <div className="results">
               {results.map((g) => (
-                <li key={g.id}>{g.name}</li>
+                <GameCard key={g.id} game={g} />
               ))}
-            </ul>
+            </div>
           </div>
         )}
       </main>
