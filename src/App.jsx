@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { searchGames } from './api/rawg'
 import GameCard from './components/GameCard'
 import './App.css'
@@ -8,6 +8,14 @@ function App() {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
+  const [pile, setPile] = useState(() => {
+    const saved = localStorage.getItem('pile')
+    return saved ? JSON.parse(saved) : []
+  })
+
+  useEffect(() => {
+    localStorage.setItem('pile', JSON.stringify(pile))
+  }, [pile])
 
   async function doSearch(e) {
     e.preventDefault()
@@ -22,6 +30,10 @@ function App() {
     setLoading(false)
   }
 
+  function addToPile(game) {
+    setPile([...pile, game])
+  }
+
   return (
     <div className="app">
       <header>
@@ -33,7 +45,19 @@ function App() {
       </header>
 
       <main>
-        {view === 'library' && <p>your pile is empty.</p>}
+        {view === 'library' && (
+          <div>
+            {pile.length === 0 ? (
+              <p>your pile is empty.</p>
+            ) : (
+              <div className="results">
+                {pile.map((g) => (
+                  <GameCard key={g.id} game={g} />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {view === 'search' && (
           <div>
@@ -51,7 +75,7 @@ function App() {
 
             <div className="results">
               {results.map((g) => (
-                <GameCard key={g.id} game={g} />
+                <GameCard key={g.id} game={g} onAdd={addToPile} />
               ))}
             </div>
           </div>

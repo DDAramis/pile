@@ -1,4 +1,4 @@
-function GameCard({ game }) {
+function GameCard({ game, onAdd }) {
   const year = game.released ? game.released.slice(0, 4) : '?'
   const platforms = game.platforms
     ? game.platforms.map((p) => p.platform.name).join(', ')
@@ -13,6 +13,9 @@ function GameCard({ game }) {
         <h3>{game.name}</h3>
         <p className="year">{year}</p>
         <p className="platforms">{platforms}</p>
+        {onAdd && (
+          <button onClick={() => onAdd(game)}>+ add to pile</button>
+        )}
       </div>
     </div>
   )
