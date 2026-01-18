@@ -31,6 +31,7 @@ function App() {
   }
 
   function addToPile(game) {
+    if (pile.find((g) => g.id === game.id)) return
     setPile([...pile, game])
   }
 
