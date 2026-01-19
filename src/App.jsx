@@ -32,7 +32,11 @@ function App() {
 
   function addToPile(game) {
     if (pile.find((g) => g.id === game.id)) return
-    setPile([...pile, game])
+    setPile([...pile, { ...game, status: 'backlog' }])
+  }
+
+  function updateStatus(id, status) {
+    setPile(pile.map((g) => (g.id === id ? { ...g, status } : g)))
   }
 
   return (
@@ -53,7 +57,7 @@ function App() {
             ) : (
               <div className="results">
                 {pile.map((g) => (
-                  <GameCard key={g.id} game={g} />
+                  <GameCard key={g.id} game={g} onStatus={updateStatus} />
                 ))}
               </div>
             )}

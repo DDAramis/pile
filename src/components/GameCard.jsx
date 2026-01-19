@@ -1,4 +1,4 @@
-function GameCard({ game, onAdd }) {
+function GameCard({ game, onAdd, onStatus }) {
   const year = game.released ? game.released.slice(0, 4) : '?'
   const platforms = game.platforms
     ? game.platforms.map((p) => p.platform.name).join(', ')
@@ -15,6 +15,16 @@ function GameCard({ game, onAdd }) {
         <p className="platforms">{platforms}</p>
         {onAdd && (
           <button onClick={() => onAdd(game)}>+ add to pile</button>
+        )}
+        {onStatus && (
+          <select
+            value={game.status || 'backlog'}
+            onChange={(e) => onStatus(game.id, e.target.value)}
+          >
+            <option value="backlog">backlog</option>
+            <option value="playing">playing</option>
+            <option value="finished">finished</option>
+          </select>
         )}
       </div>
     </div>
