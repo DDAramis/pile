@@ -8,6 +8,7 @@ function App() {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
+  const [filter, setFilter] = useState('all')
   const [pile, setPile] = useState(() => {
     const saved = localStorage.getItem('pile')
     return saved ? JSON.parse(saved) : []
@@ -55,11 +56,21 @@ function App() {
             {pile.length === 0 ? (
               <p>your pile is empty.</p>
             ) : (
-              <div className="results">
-                {pile.map((g) => (
-                  <GameCard key={g.id} game={g} onStatus={updateStatus} />
-                ))}
-              </div>
+              <>
+                <div className="filters">
+                  <button onClick={() => setFilter('all')}>all</button>
+                  <button onClick={() => setFilter('backlog')}>backlog</button>
+                  <button onClick={() => setFilter('playing')}>playing</button>
+                  <button onClick={() => setFilter('finished')}>finished</button>
+                </div>
+                <div className="results">
+                  {pile
+                    .filter((g) => filter === 'all' || g.status === filter)
+                    .map((g) => (
+                      <GameCard key={g.id} game={g} onStatus={updateStatus} />
+                    ))}
+                </div>
+              </>
             )}
           </div>
         )}

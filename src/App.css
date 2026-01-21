@@ -16,6 +16,12 @@ nav button {
   margin-left: 0.5rem;
 }
 
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
 .results {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
