@@ -1,4 +1,4 @@
-function GameCard({ game, onAdd, onStatus }) {
+function GameCard({ game, onAdd, onStatus, onRemove }) {
   const year = game.released ? game.released.slice(0, 4) : '?'
   const platforms = game.platforms
     ? game.platforms.map((p) => p.platform.name).join(', ')
@@ -25,6 +25,11 @@ function GameCard({ game, onAdd, onStatus }) {
             <option value="playing">playing</option>
             <option value="finished">finished</option>
           </select>
+        )}
+        {onRemove && (
+          <button className="remove" onClick={() => onRemove(game.id)}>
+            remove
+          </button>
         )}
       </div>
     </div>

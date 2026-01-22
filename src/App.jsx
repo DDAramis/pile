@@ -40,6 +40,10 @@ function App() {
     setPile(pile.map((g) => (g.id === id ? { ...g, status } : g)))
   }
 
+  function removeFromPile(id) {
+    setPile(pile.filter((g) => g.id !== id))
+  }
+
   return (
     <div className="app">
       <header>
@@ -67,7 +71,12 @@ function App() {
                   {pile
                     .filter((g) => filter === 'all' || g.status === filter)
                     .map((g) => (
-                      <GameCard key={g.id} game={g} onStatus={updateStatus} />
+                      <GameCard
+                        key={g.id}
+                        game={g}
+                        onStatus={updateStatus}
+                        onRemove={removeFromPile}
+                      />
                     ))}
                 </div>
               </>
