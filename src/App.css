@@ -34,6 +34,21 @@ nav button {
   border-radius: 6px;
   overflow: hidden;
   background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-card-body button,
+.game-card-body select {
+  margin-top: 0.4rem;
+  display: block;
+  width: 100%;
+}
+
+.game-card-body .remove {
+  background: #fff0f0;
+  border: 1px solid #f3b6b6;
+  color: #a33;
 }
 
 .game-card img {
