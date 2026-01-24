@@ -49,7 +49,9 @@ function App() {
       <header>
         <h1>pile</h1>
         <nav>
-          <button onClick={() => setView('library')}>my pile</button>
+          <button onClick={() => setView('library')}>
+            my pile ({pile.length})
+          </button>
           <button onClick={() => setView('search')}>search</button>
         </nav>
       </header>
