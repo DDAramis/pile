@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { searchGames } from './api/rawg'
+import { usePile } from './hooks/usePile'
 import GameCard from './components/GameCard'
 import './App.css'
 
@@ -9,14 +10,7 @@ function App() {
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
   const [filter, setFilter] = useState('all')
-  const [pile, setPile] = useState(() => {
-    const saved = localStorage.getItem('pile')
-    return saved ? JSON.parse(saved) : []
-  })
-
-  useEffect(() => {
-    localStorage.setItem('pile', JSON.stringify(pile))
-  }, [pile])
+  const { pile, add, remove, setStatus } = usePile()
 
   async function doSearch(e) {
     e.preventDefault()
@@ -29,19 +23,6 @@ function App() {
       console.error(err)
     }
     setLoading(false)
-  }
-
-  function addToPile(game) {
-    if (pile.find((g) => g.id === game.id)) return
-    setPile([...pile, { ...game, status: 'backlog' }])
-  }
-
-  function updateStatus(id, status) {
-    setPile(pile.map((g) => (g.id === id ? { ...g, status } : g)))
-  }
-
-  function removeFromPile(id) {
-    setPile(pile.filter((g) => g.id !== id))
   }
 
   return (
@@ -76,8 +57,8 @@ function App() {
                       <GameCard
                         key={g.id}
                         game={g}
-                        onStatus={updateStatus}
-                        onRemove={removeFromPile}
+                        onStatus={setStatus}
+                        onRemove={remove}
                       />
                     ))}
                 </div>
@@ -102,7 +83,7 @@ function App() {
 
             <div className="results">
               {results.map((g) => (
-                <GameCard key={g.id} game={g} onAdd={addToPile} />
+                <GameCard key={g.id} game={g} onAdd={add} />
               ))}
             </div>
           </div>
