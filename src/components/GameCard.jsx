@@ -31,6 +31,7 @@ function GameCard({ game, onAdd, onStatus, onRemove }) {
             remove
           </button>
         )}
+        {/* TODO rating */}
       </div>
     </div>
   )
