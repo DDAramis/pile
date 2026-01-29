@@ -10,7 +10,7 @@ function App() {
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
   const [filter, setFilter] = useState('all')
-  const { pile, add, remove, setStatus } = usePile()
+  const { pile, add, remove, setStatus, setRating } = usePile()
 
   async function doSearch(e) {
     e.preventDefault()
@@ -58,6 +58,7 @@ function App() {
                         key={g.id}
                         game={g}
                         onStatus={setStatus}
+                        onRate={setRating}
                         onRemove={remove}
                       />
                     ))}

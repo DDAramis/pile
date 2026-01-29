@@ -45,6 +45,21 @@ nav button {
   width: 100%;
 }
 
+.rating {
+  margin-top: 0.4rem;
+  font-size: 1.1rem;
+  user-select: none;
+}
+
+.rating .star {
+  cursor: pointer;
+  color: #ddd;
+}
+
+.rating .star.on {
+  color: #f5a623;
+}
+
 .game-card-body .remove {
   background: #fff0f0;
   border: 1px solid #f3b6b6;

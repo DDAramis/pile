@@ -1,4 +1,6 @@
-function GameCard({ game, onAdd, onStatus, onRemove }) {
+import Rating from './Rating'
+
+function GameCard({ game, onAdd, onStatus, onRemove, onRate }) {
   const year = game.released ? game.released.slice(0, 4) : '?'
   const platforms = game.platforms
     ? game.platforms.map((p) => p.platform.name).join(', ')
@@ -26,12 +28,17 @@ function GameCard({ game, onAdd, onStatus, onRemove }) {
             <option value="finished">finished</option>
           </select>
         )}
+        {onRate && (
+          <Rating
+            value={game.rating || 0}
+            onChange={(v) => onRate(game.id, v)}
+          />
+        )}
         {onRemove && (
           <button className="remove" onClick={() => onRemove(game.id)}>
             remove
           </button>
         )}
-        {/* TODO rating */}
       </div>
     </div>
   )

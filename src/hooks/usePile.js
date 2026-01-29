@@ -23,5 +23,9 @@ export function usePile() {
     setPile(pile.map((g) => (g.id === id ? { ...g, status } : g)))
   }
 
-  return { pile, add, remove, setStatus }
+  function setRating(id, rating) {
+    setPile(pile.map((g) => (g.id === id ? { ...g, rating } : g)))
+  }
+
+  return { pile, add, remove, setStatus, setRating }
 }
