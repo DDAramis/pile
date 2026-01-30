@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { searchGames } from './api/rawg'
 import { usePile } from './hooks/usePile'
 import GameCard from './components/GameCard'
@@ -10,7 +10,12 @@ function App() {
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
   const [filter, setFilter] = useState('all')
+  const [dark, setDark] = useState(false)
   const { pile, add, remove, setStatus, setRating } = usePile()
+
+  useEffect(() => {
+    document.body.classList.toggle('dark', dark)
+  }, [dark])
 
   async function doSearch(e) {
     e.preventDefault()
@@ -34,6 +39,7 @@ function App() {
             my pile ({pile.length})
           </button>
           <button onClick={() => setView('search')}>search</button>
+          <button onClick={() => setDark(!dark)}>{dark ? '☀' : '☾'}</button>
         </nav>
       </header>
 
