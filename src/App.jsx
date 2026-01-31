@@ -10,11 +10,12 @@ function App() {
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
   const [filter, setFilter] = useState('all')
-  const [dark, setDark] = useState(false)
+  const [dark, setDark] = useState(() => localStorage.getItem('dark') === '1')
   const { pile, add, remove, setStatus, setRating } = usePile()
 
   useEffect(() => {
     document.body.classList.toggle('dark', dark)
+    localStorage.setItem('dark', dark ? '1' : '0')
   }, [dark])
 
   async function doSearch(e) {
