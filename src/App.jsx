@@ -10,6 +10,7 @@ function App() {
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
   const [filter, setFilter] = useState('all')
+  const [sort, setSort] = useState('added')
   const [dark, setDark] = useState(() => localStorage.getItem('dark') === '1')
   const { pile, add, remove, setStatus, setRating } = usePile()
 
@@ -56,10 +57,21 @@ function App() {
                   <button onClick={() => setFilter('backlog')}>backlog</button>
                   <button onClick={() => setFilter('playing')}>playing</button>
                   <button onClick={() => setFilter('finished')}>finished</button>
+                  <select value={sort} onChange={(e) => setSort(e.target.value)}>
+                    <option value="added">recently added</option>
+                    <option value="rating">rating</option>
+                    <option value="name">name</option>
+                  </select>
                 </div>
                 <div className="results">
                   {pile
                     .filter((g) => filter === 'all' || g.status === filter)
+                    .slice()
+                    .sort((a, b) => {
+                      if (sort === 'rating') return (b.rating || 0) - (a.rating || 0)
+                      if (sort === 'name') return a.name.localeCompare(b.name)
+                      return 0
+                    })
                     .map((g) => (
                       <GameCard
                         key={g.id}
