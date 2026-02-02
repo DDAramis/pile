@@ -2,9 +2,9 @@
 
 track your gaming pile of shame.
 
-a small react app to keep track of games you own/want to play, what you're playing
-right now, and what you've finished. uses the [rawg.io](https://rawg.io/) api for
-search.
+a small react app to keep track of games you own or want to play, what you're
+playing right now, and what you've finished. uses the [rawg.io](https://rawg.io/)
+api for search.
 
 ## features
 
