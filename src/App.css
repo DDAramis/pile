@@ -20,6 +20,13 @@ nav button {
   display: flex;
   gap: 0.5rem;
   margin: 0.5rem 0;
+  align-items: center;
+}
+
+.filters button.active {
+  background: #222;
+  color: #fff;
+  border-color: #222;
 }
 
 .results {

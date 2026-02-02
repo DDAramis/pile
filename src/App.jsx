@@ -53,10 +53,15 @@ function App() {
             ) : (
               <>
                 <div className="filters">
-                  <button onClick={() => setFilter('all')}>all</button>
-                  <button onClick={() => setFilter('backlog')}>backlog</button>
-                  <button onClick={() => setFilter('playing')}>playing</button>
-                  <button onClick={() => setFilter('finished')}>finished</button>
+                  {['all', 'backlog', 'playing', 'finished'].map((f) => (
+                    <button
+                      key={f}
+                      className={filter === f ? 'active' : ''}
+                      onClick={() => setFilter(f)}
+                    >
+                      {f}
+                    </button>
+                  ))}
                   <select value={sort} onChange={(e) => setSort(e.target.value)}>
                     <option value="added">recently added</option>
                     <option value="rating">rating</option>
